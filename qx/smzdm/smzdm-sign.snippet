@@ -1,0 +1,12 @@
+# 什么值得买签到 QX版
+# 逻辑移植自 hex-ci/smzdm_script (★1652), 摩卡适配
+# 用法: 本 snippet 导入重写, 开 MITM 后打开什么值得买App签到页手动签到一次抓 Cookie+sk, 之后每天 08:10 自动签到
+
+[rewrite_local]
+^https:\/\/user-api\.smzdm\.com\/ url script-request-body https://raw.githubusercontent.com/hbbjzy/momo-scripts/main/qx/smzdm/smzdm_sign.js
+
+[task_local]
+10 8 * * * https://raw.githubusercontent.com/hbbjzy/momo-scripts/main/qx/smzdm/smzdm_sign.js, tag=什么值得买签到, enabled=true
+
+[mitm]
+hostname = user-api.smzdm.com, app-api.smzdm.com
