@@ -1,0 +1,17 @@
+# 中国移动签到 QX版
+# 原脚本 ZenmoFeiShi/Qx https://raw.githubusercontent.com/hbbjzy/momo-scripts/main/qx/cmcc/cmcc_sign.js v1.0.1
+# 用法: https://raw.githubusercontent.com/hbbjzy/momo-scripts/main/qx/cmcc/cmcc_sign.js 放 QX 脚本目录, 本 snippet 导入重写, 开 MITM 后打开移动App签到页抓CK
+
+[rewrite_local]
+^https:\/\/wx\.10086\.cn\/qwhdhub\/api\/mark\/ url script-request-header https://raw.githubusercontent.com/hbbjzy/momo-scripts/main/qx/cmcc/cmcc_sign.js
+^https:\/\/wx\.10086\.cn\/qwhdhub\/qwhdmark\/ url script-response-header https://raw.githubusercontent.com/hbbjzy/momo-scripts/main/qx/cmcc/cmcc_sign.js
+^https:\/\/wx\.10086\.cn\/qwhdsso\/appTokenLogin url script-request-body https://raw.githubusercontent.com/hbbjzy/momo-scripts/main/qx/cmcc/cmcc_sign.js
+^https:\/\/wx\.10086\.cn\/qwhdsso\/appTokenLogin url script-response-body https://raw.githubusercontent.com/hbbjzy/momo-scripts/main/qx/cmcc/cmcc_sign.js
+^https:\/\/client\.app\.coc\.10086\.cn\/biz-orange\/LN\/.+autoLogin url script-request-body https://raw.githubusercontent.com/hbbjzy/momo-scripts/main/qx/cmcc/cmcc_sign.js
+^https:\/\/client\.app\.coc\.10086\.cn\/biz-orange\/LN\/.+autoLogin url script-response-body https://raw.githubusercontent.com/hbbjzy/momo-scripts/main/qx/cmcc/cmcc_sign.js
+
+[task_local]
+5 8 * * * https://raw.githubusercontent.com/hbbjzy/momo-scripts/main/qx/cmcc/cmcc_sign.js, tag=中国移动签到, enabled=true
+
+[mitm]
+hostname = wx.10086.cn, client.app.coc.10086.cn, dev.coc.10086.cn
