@@ -2,7 +2,7 @@
 #!desc = 淘宝闪购净化：v36：支持淘宝闪购（饿了么）12.12.8。修复：下单后灵动岛和锁屏进度不出来。自定义：淘宝闪购「我的 → 更多功能 / 全部功能 → 去广告设置」；淘宝里是「闪购 → 我的闪购 → 全部功能 → 去广告设置」。
 #!author = Hey-sayiwanna
 #!homepage = https://github.com/Hey-sayiwanna/Surge-Modules
-#!icon = https://raw.githubusercontent.com/Hey-sayiwanna/Surge-Modules/main/TaobaoFlash/icon.png
+#!icon = https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/b8/5f/bf/b85fbfce-d687-50ea-12dd-7f9a04bcc568/AppIcon_new-0-0-1x_U007epad-0-1-0-85-220.png/512x512bb.jpg
 #!system = iOS,iPadOS
 #!date = 2026-12-30
 #!tag = 去广告

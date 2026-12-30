@@ -1,5 +1,6 @@
 #!name = 小蚕霸王餐净化
 #!desc = 小蚕霸王餐净化：v17：支持小蚕霸王餐 3.23.8。修复：收窄拦截范围，避免影响地铁乘车码等其他 App，补上 QuanX 漏拦的广告图。自定义：插件参数「去掉首页金刚区」「金刚区保留」。
+#!icon = https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/4b/15/1b/4b151b5b-7fc6-5013-cb57-5ca663e96257/AppIcon-0-0-1x_U007emarketing-0-8-0-85-220.png/512x512bb.jpg
 #!author = Hey-sayiwanna
 #!homepage = https://github.com/Hey-sayiwanna/Surge-Modules
 #!system = iOS,iPadOS

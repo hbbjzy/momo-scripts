@@ -1,5 +1,6 @@
 #!name = 京东净化
 #!desc = 京东净化：v30：支持京东 16.2.0、京东外卖 16.1.83。优化：「我的」页去掉顶上的空白条和往上滑冒出的搜索框；收藏、关注页去掉悬浮广告和「种草」分栏。自定义：京东「我的 → 设置 → 去广告设置」。
+#!icon = https://raw.githubusercontent.com/Orz-3/mini/master/Color/jd.png
 #!author = Hey-sayiwanna
 #!homepage = https://github.com/Hey-sayiwanna/Surge-Modules
 #!system = iOS,iPadOS

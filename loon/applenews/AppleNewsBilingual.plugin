@@ -1,5 +1,6 @@
 #!name = Apple News 双语翻译
 #!desc = Apple News 双语翻译：v4：支持 Apple News（iOS / iPadOS / macOS，含普通新闻稿与 News+ 杂志）。修复：补传 Loon 插件脚本参数，使繁体中文、翻译引擎、出口策略与译文样式设置正常生效。自定义：插件参数（可切换繁体中文）。
+#!icon = https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/Apple_News.png
 #!author = Hey-sayiwanna
 #!homepage = https://github.com/Hey-sayiwanna/Surge-Modules
 #!system = iOS,iPadOS,macOS

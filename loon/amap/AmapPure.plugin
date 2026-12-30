@@ -1,5 +1,6 @@
 #!name = 高德地图净化
 #!desc = 高德地图净化：v7：支持高德地图 17.06.0。新增：去掉「我的」页水豚噜噜这类活动横幅。
+#!icon = https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/6b/ff/13/6bff139a-46ce-b6ef-4fd2-fce0adb49e58/AppIcon-0-0-1x_U007epad-0-1-0-85-220.png/512x512bb.jpg
 #!author = Hey-sayiwanna
 #!homepage = https://github.com/Hey-sayiwanna/Surge-Modules
 #!system = iOS,iPadOS

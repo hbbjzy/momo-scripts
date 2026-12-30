@@ -1,6 +1,6 @@
 #!name=什么值得买签到
 #!desc=什么值得买 App 每日签到+领奖。先开 MITM 打开 App 签到页手动签到一次抓 Cookie+sk，之后每天 08:10 自动签到。凭证只存本地。
-#!icon=https://res.smzdm.com/resources/public/img/logo.png
+#!icon = https://raw.githubusercontent.com/Orz-3/mini/master/Color/smzdm.png
 #!author=hex-ci/smzdm_script (原版) / 摩卡 Loon适配
 #!homepage=https://github.com/hex-ci/smzdm_script
 

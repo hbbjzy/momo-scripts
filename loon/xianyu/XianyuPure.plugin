@@ -1,5 +1,6 @@
 #!name = 闲鱼净化
 #!desc = 闲鱼净化：v10：支持闲鱼 7.29.60。新增：去掉消息页底部「你感兴趣」推荐玩家。自定义：我的 → 去广告设置。
+#!icon = https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/39/a6/5d/39a65de3-ed88-b410-2835-c864e535cb32/AppIcon-0-0-1x_U007epad-0-1-0-sRGB-85-220.png/512x512bb.jpg
 #!author = Hey-sayiwanna
 #!homepage = https://github.com/Hey-sayiwanna/Surge-Modules
 #!system = iOS,iPadOS

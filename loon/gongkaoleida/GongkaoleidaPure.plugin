@@ -1,5 +1,6 @@
 #!name = 公考雷达净化
 #!desc = 公考雷达净化：v6：支持公考雷达 6.8.0.1。优化：修复无参数请求与接口小版本升级漏匹配，补充主域名直连提速，并清理超期旧脚本。
+#!icon = https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/b7/12/04/b71204e2-cbff-0c7f-f7a8-1bf0511e35e3/Applogo-0-0-1x_U007epad-0-1-0-sRGB-85-220.png/512x512bb.jpg
 #!author = Hey-sayiwanna
 #!homepage = https://github.com/Hey-sayiwanna/Surge-Modules
 #!system = iOS,iPadOS

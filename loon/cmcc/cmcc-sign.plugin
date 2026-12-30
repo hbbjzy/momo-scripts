@@ -1,6 +1,6 @@
 #!name = 中国移动签到+净化
 #!desc = 中国移动 App 自动签到（签到/AI豆/拓展/周三/豆苗/兑换）+ 去广告净化二合一。先开 MITM 打开 App 抓凭证，之后每天 08:05 自动签到。净化开关在 App「我的→我的服务→净化设置」。凭证只存本地。
-#!icon = https://chinaiptv.pages.dev/logo/mobile.png
+#!icon = https://raw.githubusercontent.com/Orz-3/mini/master/Color/10086.png
 #!author = ZenmoFeiShi / Tag36 (Surge版参考) / 摩卡 Loon适配
 #!homepage = https://github.com/hbbjzy/momo-scripts
 
