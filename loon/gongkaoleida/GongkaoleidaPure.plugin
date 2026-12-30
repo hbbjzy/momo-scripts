@@ -1,0 +1,20 @@
+#!name = 公考雷达净化
+#!desc = 公考雷达净化：v6：支持公考雷达 6.8.0.1。优化：修复无参数请求与接口小版本升级漏匹配，补充主域名直连提速，并清理超期旧脚本。
+#!author = Hey-sayiwanna
+#!homepage = https://github.com/Hey-sayiwanna/Surge-Modules
+#!system = iOS,iPadOS
+#!loon_version = 3.2.1(734)
+#!date = 2026-12-26
+#!tag = 去广告
+
+[Argument]
+enable = switch,true,type=boolean,tag=总开关,desc=开启后启用本插件脚本，关闭后停用
+
+[Rule]
+DOMAIN-SUFFIX,gongkaoleida.com,DIRECT
+
+[Script]
+http-response ^https?:\/\/api\.gongkaoleida\.com\/api\/(?:v[\d_]+\/(?:ad\/info|getGlobalPopupInfo|getUserOpenCreenAdStatus|index\/operate|my\/index|faq\/remind\/index|remind\/examDynamic)|home\/v[\d_]+\/(?:index|enterprise\/header))(?:\?|$) script-path=https://raw.githubusercontent.com/hbbjzy/momo-scripts/main/loon/gongkaoleida/GongkaoleidaPure.v6.js, requires-body=true, timeout=10, tag=Hey公考雷达！, enable={enable}
+
+[Mitm]
+hostname = api.gongkaoleida.com
