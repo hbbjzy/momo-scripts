@@ -1,5 +1,5 @@
 // WeiboPure.v28.js — 微博 & 微博轻享版全合一极速去广告、双端屏蔽投票水帖、60年免溢出防刷新与精简脚本 (Hey-sayiwanna)
-// v28：彻底移除搜索/发现页（search/finder 等）热搜榜下方商业品牌大事件圆形图标横栏（card_type:19 / itemid:finder_channel / posid 广告槽位 / bigday 背景与 adid 组图标，按结构通杀不绑具体文案，换任何词或纯切图一律清除，同时完整保留右侧 ≡ 抽屉内 finder_more_channel 更多频道与「我」页宫格）；补关发现页 bigday 商业插卡灰度开关（_wp12 / +12），并本地秒空搜索彩蛋广告接口 !/mi/api/sap 与 brandvideo.biz.weibo.com。
+// v28：彻底移除搜索/发现页（search/finder 等）热搜榜下方商业品牌大事件圆形图标横栏（card_type:19 / itemid:finder_channel / posid 广告槽位 / bigday 背景与 adid 组图标，按结构通杀不绑具体文案，换任何词或纯切图一律清除，同时完整保留右侧 ≡ 抽屉内 finder_more_channel 更多频道与「我」页宫格）；补关发现页 bigday 商业插卡灰度开关（_wp13 / +12），并本地秒空搜索彩蛋广告接口 !/mi/api/sap 与 brandvideo.biz.weibo.com。
 // v26：网关地址清空后 App 会改连包里写死的备用网关 gw.im.weibo.cn:8080（点赞后 0.46 秒推「完成点赞任务」，关注后推「完成关注任务」气泡），模块规则一并拒绝 gw.im / quicgateway.im；从微信点开别人分享的微博会调 !/ug/activity_assist_assists 弹「给好友助力成功」，!/ug/ 下接口一律本地回空。
 // v26：微博分享信息里的红包字段 rp_alert_scheme / rp_share_tip / rp_passcode（指向「领钱」小程序弹窗）在所有接口里一律清空（以前只清了详情页 loadedInfo 一处，detailInfo.extend.sharecontent 漏了）；点赞 / 关注后弹的「领钱」弹窗走的是消息网关长连接（gateway.im.weibo.cn:8080，加密，抓包里点赞 0.4 秒后它推下来一条 App 就弹），私信入口配置里把网关地址清空、模块规则把网关断掉；私信走另一条 api.im.weibo.cn，不受影响。
 // v25：任务中心整个封掉——「更多功能」里删掉「任务中心」卡片，任务中心网页和它的接口由模块本地回空（Map Local），点关注后弹的「开启 TA 的推送提醒」引导和铁粉任务、任务中心类灰度开关一律关；灰度标记升到 _wp10 / +10，App 下次启动重新拉开关。
@@ -69,7 +69,7 @@
   const args = {
     hide_home_hot: 0, lock_hot_channels: "0", block_vote: 1,
     single_col_hot: 0, clean_comment: 1, profile_grid: 8,
-    clean_profile: 1, clean_message: 1, clean_ai: 1, intl_msg_trends: 1
+    clean_profile: 1, clean_message: 1, clean_ai: 1, intl_msg_trends: 1, hide_chaohua: 1
   };
   const ARG_MAP = {
     "隐藏顶栏推荐": "hide_home_hot", hide_home_hot: "hide_home_hot",
@@ -81,7 +81,8 @@
     "精简我的页": "clean_profile", "我的页模块": "clean_profile", clean_profile: "clean_profile", profile_cards: "clean_profile",
     "精简消息页": "clean_message", "精简私信夹": "clean_message", clean_message: "clean_message",
     "去除AI智搜": "clean_ai", clean_ai: "clean_ai",
-    "轻享消息动态": "intl_msg_trends", intl_msg_trends: "intl_msg_trends"
+    "轻享消息动态": "intl_msg_trends", intl_msg_trends: "intl_msg_trends",
+    "去除超话": "hide_chaohua", hide_chaohua: "hide_chaohua"
   };
   const GRID_LABELS = {
     "保留两排8个图标": 8,
@@ -151,6 +152,7 @@
     const baseRe = /("(?:p_checkin_\w+|p_video_(?:checkin|box|reward|redpacket|task)_\w+|p_ug_box_\w+|p_sg_(?:new_home_\w+|newhome_\w+|page_new_home_\w+|home_\w+|top_super_group_\w+|v_supergroup_\w+|left_discover\w*|topleft_guide_\w+|side_pub_module_\w+|ugc_dot_view_\w+|ugc_animate_dot_\w+|entrance_lottie_\w+|pop_guide_\w+|checkin_\w+|one_checkin_\w+|lucky_bag_\w+|fans_packet_\w+|fans_envelope_\w+|comment_luck_bag_\w+)|p_supergroup_newbar_\w+|p_ug_navlottery_\w+|p_ad_\w+|wb_ad_\w+|p_search_card217_\w*|p_card_217_\w*|p_search_hot_widget_alert_\w*|p_hot_search_title_audio_bubble|p_video_hot_search_card_\w+|p_video_comment_hot_search_\w+|p_wbl_half_comment_float_\w+|p_wbl_sg_comment_redpacket_\w+|p_feed_(?:content_supertopic_enable|super_topic_forward_title_enable|vip_like_anim_enable)|p_msg_(?:noticeflow_supertopic_enable|super_topic_tags_enable)|p_hot_channel_bubble_enable_d94|p_hot_channel_\w+|p_feed_hot_channel_\w+|p_discover_tab_lottie_a_enable|p_task_(?:rp|time_box)_\w+|p_ug_(?:rp|signin)_\w+|p_search_gold_broadcast\w*|p_sg_(?:page_like_guide_\w+|pagestreamlikeguide_\w+)|p_feed_(?:push_taskrewards_like_enable|attitude_bar_show_reward_enable|content_show_reward_guide_enable)|[^"]*(?:[rR]ed[pP]ack(?:et)?|red_packet)(?![^"]*(?:disable|fix))[^"]*)"\s*:\s*)(true|"true"|"True")/g;
     let patched = rawBody
       .replace(baseRe, (_, pfx, val) => pfx + (val.charAt(0) === '"' ? '"false"' : "false"))
+      .replace(args.hide_chaohua ? /("(?:[^"]*(?:chaohua|super_?group|supertopic|super_topic)[^"]*)"\s*:\s*)(true|1|"(?:true|True|1)")/g : /(?!)/g, (_, pfx, val) => pfx + (val === "true" ? "false" : val === "1" ? "0" : val === '"1"' ? '"0"' : '"false"'))
       .replace(/("p_sg_pagev2_c82_enable"\s*:\s*)"1"/g, '$1"0"')
       // v23~v27：推送奖励弹层、点赞 / 评论 / 签到 / 积分 / 任务奖励开关（兼容 true、"true"、"1"、1 及 "g1" 等实验分组名）一律关死
       .replace(/("p_push_layer_reward_enable"\s*:\s*)(true|1|"[^"]+")/g, (_, pfx, val) => pfx + (val === "true" ? "false" : val === "1" ? "0" : '""'))
@@ -515,8 +517,8 @@
       del(obj, ["checkin_popup", "video_redpacket", "task_popup"]);
       del(obj, ["hot_channel", "operate_channel", "force_channel"]);
       if (typeof obj.abtest_version_number === "number") obj.abtest_version_number += 12;
-      if (typeof obj.abserver_version === "string" && obj.abserver_version && !obj.abserver_version.endsWith("_wp12")) {
-        obj.abserver_version = obj.abserver_version.replace(/_wp\d+$/, "") + "_wp12";
+      if (typeof obj.abserver_version === "string" && obj.abserver_version && !obj.abserver_version.endsWith("_wp13")) {
+        obj.abserver_version = obj.abserver_version.replace(/_wp\d+$/, "") + "_wp13";
       }
       if (args.clean_ai) obj.ai_preload_config = {};
       if (args.clean_message) delete obj.groupscheme;
