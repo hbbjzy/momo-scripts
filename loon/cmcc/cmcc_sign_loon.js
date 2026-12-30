@@ -881,6 +881,7 @@ async function cmccTask() {
 // ===== 移植模块 (mli84/cmcc-auto-checkin) =====
 // 开关: 改 true/false。rate=评价满分, seckill=签到秒杀, wedSeckill=周三秒杀, 默认关。
 const CMCC_MODULES = { tasks:true, games:true, wed:true, seed:true, gold:true, rate:false, rateExchange:false, seckill:false, wedSeckill:false };
+try{ var _a=(typeof $argument!=="undefined")?$argument:null; if(_a){ if(typeof _a==="string"){ _a.split("&").forEach(function(kv){var i=kv.indexOf("="); if(i>0){var k=kv.slice(0,i); if(k in CMCC_MODULES)CMCC_MODULES[k]=kv.slice(i+1)==="true";}}); } else { Object.keys(CMCC_MODULES).forEach(function(k){ if(k in _a)CMCC_MODULES[k]=!!_a[k]; }); } } }catch(e){}
 function cmccRand(a,b){return a+Math.random()*(b-a);}
 async function cmccWxApi(st,session,method,path,body,refererOverride){
   try{
