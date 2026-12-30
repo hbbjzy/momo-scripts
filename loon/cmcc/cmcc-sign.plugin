@@ -1,25 +1,25 @@
-#!name=中国移动签到+净化
-#!desc=中国移动 App 自动签到（签到/AI豆/拓展/周三/豆苗/兑换）+ 去广告净化二合一。先开 MITM 打开 App 抓凭证，之后每天 08:05 自动签到。净化开关在 App「我的→我的服务→净化设置」。凭证只存本地。
-#!icon=https://chinaiptv.pages.dev/logo/mobile.png
-#!author=ZenmoFeiShi / Tag36 (Surge版参考) / 摩卡 Loon适配
-#!homepage=https://github.com/hbbjzy/momo-scripts
+#!name = 中国移动签到+净化
+#!desc = 中国移动 App 自动签到（签到/AI豆/拓展/周三/豆苗/兑换）+ 去广告净化二合一。先开 MITM 打开 App 抓凭证，之后每天 08:05 自动签到。净化开关在 App「我的→我的服务→净化设置」。凭证只存本地。
+#!icon = https://chinaiptv.pages.dev/logo/mobile.png
+#!author = ZenmoFeiShi / Tag36 (Surge版参考) / 摩卡 Loon适配
+#!homepage = https://github.com/hbbjzy/momo-scripts
 
 [Argument]
-tasks = switch,true,tag=AI豆任务,desc=开启后执行AI豆任务
-games = switch,true,tag=拓展活动,desc=开启后执行拓展活动打卡抽奖
-wed = switch,true,tag=周三充值日,desc=开启后执行周三任务抽拼图领券
-seed = switch,true,tag=AI豆苗,desc=开启后执行AI豆苗签到任务
-gold = switch,true,tag=AI豆兑换,desc=开启后AI豆兑换话费券
-rate = switch,false,tag=评价有礼,desc=开启后执行评价有礼(默认关)
-seckill = switch,false,tag=秒杀,desc=开启后执行秒杀(默认关)
-HideBottomAI = switch,true,tag=隐藏底部AI,desc=隐藏底部AI/灵犀入口
-HideBottomVideo = switch,false,tag=隐藏底部视频,desc=隐藏底栏视频/探索/娱乐
-HideTopFamily = switch,false,tag=隐藏爱家,desc=隐藏首页顶部爱家
-HideTopAge = switch,false,tag=隐藏网龄,desc=隐藏首页顶部网龄
-HideTopPhone = switch,false,tag=隐藏手机,desc=隐藏首页顶部手机
-HideTopNearby = switch,false,tag=隐藏附近厅,desc=隐藏首页顶部附近厅
-HideTopAI = switch,false,tag=隐藏AI尝鲜,desc=隐藏首页顶部AI尝鲜
-HideTopEnterprise = switch,false,tag=隐藏政企,desc=隐藏首页顶部政企
+tasks = switch,true,type=boolean,tag=AI豆任务,desc=开启后执行AI豆任务
+games = switch,true,type=boolean,tag=拓展活动,desc=开启后执行拓展活动打卡抽奖
+wed = switch,true,type=boolean,tag=周三充值日,desc=开启后执行周三任务抽拼图领券
+seed = switch,true,type=boolean,tag=AI豆苗,desc=开启后执行AI豆苗签到任务
+gold = switch,true,type=boolean,tag=AI豆兑换,desc=开启后AI豆兑换话费券
+rate = switch,false,type=boolean,tag=评价有礼,desc=开启后执行评价有礼(默认关)
+seckill = switch,false,type=boolean,tag=秒杀,desc=开启后执行秒杀(默认关)
+HideBottomAI = switch,true,type=boolean,tag=隐藏底部AI,desc=隐藏底部AI/灵犀入口
+HideBottomVideo = switch,false,type=boolean,tag=隐藏底部视频,desc=隐藏底栏视频/探索/娱乐
+HideTopFamily = switch,false,type=boolean,tag=隐藏爱家,desc=隐藏首页顶部爱家
+HideTopAge = switch,false,type=boolean,tag=隐藏网龄,desc=隐藏首页顶部网龄
+HideTopPhone = switch,false,type=boolean,tag=隐藏手机,desc=隐藏首页顶部手机
+HideTopNearby = switch,false,type=boolean,tag=隐藏附近厅,desc=隐藏首页顶部附近厅
+HideTopAI = switch,false,type=boolean,tag=隐藏AI尝鲜,desc=隐藏首页顶部AI尝鲜
+HideTopEnterprise = switch,false,type=boolean,tag=隐藏政企,desc=隐藏首页顶部政企
 
 [Rule]
 DOMAIN,cfgc.zztfly.com,REJECT
