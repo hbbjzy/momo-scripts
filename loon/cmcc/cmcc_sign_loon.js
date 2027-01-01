@@ -248,9 +248,12 @@ function cmccNotify(subtitle, body) {
 }
 
 function cmccCaptureNotify(detail) {
+    // 静默刷新凭证: 已有 CK 且 7 天内抓过就不弹窗, 只在首次/久未打开(疑似失效重抓)时提示
     var st = cmccLoad();
     var now = Date.now();
-    if (st.ckNotifyAt && now - Number(st.ckNotifyAt) < 120000) return;
+    var last = Number(st.ckCaptureAt || st.ckNotifyAt || 0);
+    st.ckCaptureAt = now;
+    if (last && now - last < 7 * 24 * 3600 * 1000) { cmccSave(st); return; }
     st.ckNotifyAt = now;
     cmccSave(st);
     cmccNotify("CK 已获取", detail || "之后会自动签到，也可先手动运行任务「中国移动签到」");

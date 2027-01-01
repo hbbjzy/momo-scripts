@@ -11,6 +11,7 @@ var SMZDM_SIGN_KEY = "apr1$AwP!wRRT$gJ/q.X24poeBInlUJC";
 var SMZDM_UA = "smzdm_android_V" + SMZDM_APP_VERSION + " rv:" + SMZDM_APP_VERSION_REV + " (Redmi Note 3;Android10.0;zh)smzdmapp";
 var SMZDM_COOKIE_KEY = "smzdm_cookie";
 var SMZDM_SK_KEY = "smzdm_sk";
+var SMZDM_CK_AT_KEY = "smzdm_ck_capture_at";
 
 // ---------- 纯 JS MD5 (QX/Loon 无 crypto) ----------
 function smzdmMd5(input) {
@@ -290,7 +291,11 @@ function smzdmCapture() {
       }
     }
   }
-  if (changed.length) {
+  // 静默刷新: 7 天内抓过就不弹窗, 只在首次/久未打开时提示
+  var now = Date.now();
+  var last = Number($prefs.valueForKey(SMZDM_CK_AT_KEY) || 0);
+  if (cookie && /sess=/.test(cookie)) $prefs.setValueForKey(String(now), SMZDM_CK_AT_KEY);
+  if (changed.length && (!last || now - last >= 7 * 24 * 3600 * 1000)) {
     smzdmNotify(changed.join("+") + " 已获取", "之后每天 08:10 自动签到");
   }
 }
