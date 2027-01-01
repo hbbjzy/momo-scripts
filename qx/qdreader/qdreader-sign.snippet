@@ -1,0 +1,14 @@
+# 起点读书签到 QX版
+# 原作者 Yuheng0101/X (https://github.com/Yuheng0101/X/tree/main/Tasks/QDReader), 摩卡移植
+# 风险提示: 脚本为混淆代码(base64+RC4 eval), 凭证去向无法从源码证实, 用户已确认接受风险, 仅个人使用
+# 用法: 本 snippet 导入重写, 开 MITM 后打开起点App→我的→福利中心抓 Cookie, 之后每天 02:11 自动签到
+# 注意: QX 导入 snippet 时 task_local 可能不会自动带入, 需在定时任务里手动添加下面这条
+
+[rewrite_local]
+^https?:\/\/h5\.if\.qidian\.com\/argus\/api\/v1\/user\/getlogininfo url script-response-body https://raw.githubusercontent.com/hbbjzy/momo-scripts/main/qx/qdreader/qdreader.js
+
+[task_local]
+11 2 * * * https://raw.githubusercontent.com/hbbjzy/momo-scripts/main/qx/qdreader/qdreader.js, tag=起点读书自动签到, img-url=https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/97/40/5e/97405e49-87bb-3f0a-bf3a-91cf8fdf99a0/AppIcon-0-0-1x_U007epad-0-1-0-0-sRGB-GLES2_U002c0-85-220.png/144x144.png, enabled=true
+
+[mitm]
+hostname = h5.if.qidian.com
